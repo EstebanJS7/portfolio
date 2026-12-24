@@ -3,6 +3,8 @@
 export const contact = {
   email: "estebandjs7@gmail.com",
   cv: "/cv-esteban-jimenez.pdf",
+  linkedin: "https://www.linkedin.com/in/esteban-jimenez-servin-97702028a",
+  github: "https://github.com/EstebanJS7",
 };
 
 export const clientWork = [

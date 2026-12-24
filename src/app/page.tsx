@@ -438,6 +438,18 @@ export default function Home() {
                   Descargar CV
                 </a>
               </div>
+              <ul className="socials">
+                <li>
+                  <a href={contact.linkedin} target="_blank" rel="noopener noreferrer me">
+                    LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a href={contact.github} target="_blank" rel="noopener noreferrer me">
+                    GitHub
+                  </a>
+                </li>
+              </ul>
             </Reveal>
           </div>
         </section>

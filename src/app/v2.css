@@ -1449,6 +1449,24 @@
   color: var(--navy-deep);
 }
 
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1.75rem;
+  font-weight: 600;
+}
+
+.socials a {
+  background: linear-gradient(var(--sky), var(--sky)) 0 100% / 100% 2px no-repeat;
+  padding-bottom: 0.15rem;
+  transition: color 0.2s;
+}
+
+.socials a:hover {
+  color: var(--sky);
+}
+
 .foot {
   display: flex;
   flex-wrap: wrap;
