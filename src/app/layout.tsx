@@ -11,10 +11,14 @@ const title = "Esteban Jiménez, desarrollador full stack y mobile";
 const description =
   "Desarrollador full stack y mobile de Paraguay. Apps de banca y billeteras digitales con Android nativo, React Native, React y Next.js.";
 
+const image = { url: "/og.png", width: 1200, height: 630, alt: title };
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://esteban-jimenez.vercel.app"),
   title,
   description,
-  openGraph: { title, description, type: "website", locale: "es_PY" },
+  openGraph: { title, description, type: "website", locale: "es_PY", url: "/", images: [image] },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
