@@ -3,7 +3,7 @@
 export const contact = {
   email: "estebandjs7@gmail.com",
   cv: "/cv-esteban-jimenez.pdf",
-  linkedin: "https://www.linkedin.com/in/esteban-jimenez-servin-97702028a",
+  linkedin: "https://www.linkedin.com/in/esteban-jimenez-servin",
   github: "https://github.com/EstebanJS7",
 };
 
