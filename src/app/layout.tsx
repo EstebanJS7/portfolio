@@ -11,7 +11,7 @@ const title = "Esteban Jiménez, desarrollador full stack y mobile";
 const description =
   "Desarrollador full stack y mobile de Paraguay. Productos digitales de punta a punta: web, apps nativas y backend con Android nativo, React Native, React y Next.js.";
 
-const image = { url: "/og.png", width: 1200, height: 630, alt: title };
+const image = { url: "/og-2.png", width: 1200, height: 630, alt: title };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://esteban-jimenez.vercel.app"),
