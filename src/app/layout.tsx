@@ -9,7 +9,7 @@ const rhText = Red_Hat_Text({ variable: "--font-rh-text", subsets: ["latin"] });
 
 const title = "Esteban Jiménez, desarrollador full stack y mobile";
 const description =
-  "Desarrollador full stack y mobile de Paraguay. Apps de banca y billeteras digitales con Android nativo, React Native, React y Next.js.";
+  "Desarrollador full stack y mobile de Paraguay. Productos digitales de punta a punta: web, apps nativas y backend con Android nativo, React Native, React y Next.js.";
 
 const image = { url: "/og.png", width: 1200, height: 630, alt: title };
 

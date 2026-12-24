@@ -6,7 +6,7 @@ import { Reveal, Timeline } from "@/components/Reveal";
 import { Mark } from "@/components/Marks";
 import { contact, ecosystem, stack } from "@/content";
 
-const headline = "Desarrollo las apps con las que la gente mueve su plata.";
+const headline = "Desarrollo productos digitales de punta a punta.";
 
 const companies = [
   { slug: "direct-technologies", name: "Direct Technologies" },
@@ -18,9 +18,9 @@ const companies = [
 ];
 
 const movements = [
+  { initials: "AP", title: "Apyte", sub: "Plataforma SaaS propia", when: "Hoy" },
   { initials: "CP", title: "Credencial Payments", sub: "Android nativo", when: "2026" },
   { initials: "ZB", title: "Zeta Banco", sub: "React Native, Next.js", when: "2025" },
-  { initials: "BN", title: "Banco Nación Argentina", sub: "React Native", when: "2024" },
   { initials: "BA", title: "Banco Atlas", sub: "React, TypeScript", when: "2023" },
 ];
 
@@ -46,9 +46,9 @@ export default function Home() {
                 ))}
               </h1>
               <p className="hero-lead">
-                Soy Esteban Jiménez, desarrollador full stack y mobile de Paraguay. Desde 2023
-                trabajo en homebanking, apps bancarias y billeteras digitales, del backend a la
-                pantalla del teléfono.
+                Soy Esteban Jiménez, desarrollador full stack y mobile de Paraguay. Hago web, apps
+                nativas y backend: empecé en banca y fintech, y hoy también construyo mi propia
+                plataforma SaaS.
               </p>
               <div className="actions hero-actions">
                 <a className="btn btn-light" href={`mailto:${contact.email}`}>
@@ -65,11 +65,11 @@ export default function Home() {
                 <div className="phone-notch" />
                 <p className="phone-hello">Hola, soy Esteban</p>
                 <div className="phone-card">
-                  <span>Experiencia en banca y fintech</span>
+                  <span>Experiencia profesional</span>
                   <strong>Más de 3 años</strong>
-                  <span>Desde septiembre de 2023</span>
+                  <span>Web, mobile y backend</span>
                 </div>
-                <p className="phone-label">Últimos movimientos</p>
+                <p className="phone-label">Proyectos recientes</p>
                 <ul className="phone-list">
                   {movements.map((item, i) => (
                     <li key={item.title} style={step(i)}>
