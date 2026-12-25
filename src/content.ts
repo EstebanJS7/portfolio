@@ -166,10 +166,10 @@ export const ecosystem = {
       accent: "#b7e36a",
     },
     {
-      id: "kuatiapp",
-      name: "KuatiApp",
+      id: "jojapp",
+      name: "JojApp",
       sector: "Contabilidad",
-      meaning: "kuatia, «papel, documento»",
+      meaning: "joja, «igual, parejo»",
       text: "Asientos, comprobantes, impuestos, sueldos y cierres para estudios contables.",
       color: "#5a3ea8",
       accent: "#c9b8ff",

@@ -30,7 +30,7 @@ const marks: Record<string, ReactNode> = {
     />
   ),
   // Sheet of paper with entries.
-  kuatiapp: (
+  jojapp: (
     <path
       fillRule="evenodd"
       d="M6.5 2.5h8.2l4.8 4.8v12.7a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1.5-1.5ZM8 10.2v1.8h8v-1.8H8Zm0 3.6v1.8h8v-1.8H8Zm0 3.6v1.8h5v-1.8H8Z"
