@@ -50,7 +50,7 @@
         width: 210mm;
         height: 297mm;
         display: grid;
-        grid-template: 34mm 1fr / 69mm 1fr;
+        grid-template: 38mm 1fr / 69mm 1fr;
         overflow: hidden;
         font: 400 8.9pt/1.45 "Red Hat Text", sans-serif;
         color: var(--ink);
@@ -77,8 +77,8 @@
         grid-column: 1 / -1;
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        padding: 0 11mm;
+        gap: 7mm;
+        padding: 5.5mm 11mm;
         background: var(--navy);
         color: #fff;
       }
@@ -87,22 +87,32 @@
         line-height: 1.1;
       }
       .role {
-        margin-top: 1.6mm;
+        margin-top: 1.4mm;
         font-size: 11pt;
+        line-height: 1.35;
         font-weight: 700;
       }
       .role span {
+        display: block;
+        font-size: 10pt;
         font-weight: 400;
         color: #cfdcf2;
       }
       .mail {
         display: inline-block;
-        margin-top: 1.8mm;
+        margin-top: 0.8mm;
         color: #cfdcf2;
       }
+      /* One round corner, as the curve of the J in the monogram. */
+      .photo {
+        width: 27mm;
+        height: 27mm;
+        border-bottom-right-radius: 7mm;
+      }
       header svg {
-        width: 23mm;
-        height: 23mm;
+        width: 14mm;
+        height: 13mm;
+        margin: 0 0 auto auto;
       }
 
       aside {
@@ -188,11 +198,12 @@
   </head>
   <body>
     <header>
+      <img class="photo" src="foto.jpg" alt="Foto de Esteban Jiménez" />
       <div>
         <h1>Esteban Demetrio Jiménez Servín</h1>
         <p class="role">
           Desarrollador Full Stack y Mobile
-          <span>&nbsp; Android nativo, React Native, React y Next.js</span>
+          <span>Android nativo, React Native, React y Next.js</span>
         </p>
         <a class="mail" href="mailto:estebandjs7@gmail.com">estebandjs7@gmail.com</a>
       </div>
