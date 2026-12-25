@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import "./v2.css";
 import { Monogram } from "@/components/Monogram";
 import { contact } from "@/content";
 
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="v2">
-      <main className="hero lost">
+      <main className="hero lost" id="contenido">
         <div className="wrap">
           <Monogram className="lost-mark" />
           <h1>Esta página no existe</h1>

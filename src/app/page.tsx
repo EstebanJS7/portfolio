@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import "./v2.css";
+import Link from "next/link";
+import { ConsentLink } from "@/components/ConsentNotice";
 import { Header } from "@/components/Header";
 import { Logo, TechIcons } from "@/components/Logo";
 import { DrawnLine, Reveal, Timeline } from "@/components/Reveal";
@@ -37,9 +38,6 @@ export default function Home() {
   return (
     <div className="v2">
       <StructuredData />
-      <a className="skip" href="#contenido">
-        Ir al contenido
-      </a>
       <Header email={contact.email} />
 
       <main id="contenido">
@@ -536,6 +534,8 @@ export default function Home() {
             <a href={contact.cv} download>
               Descargar CV
             </a>
+            <Link href="/privacidad">Privacidad</Link>
+            <ConsentLink />
             <a href="#inicio">Volver arriba</a>
           </div>
         </div>

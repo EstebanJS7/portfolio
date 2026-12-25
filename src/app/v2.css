@@ -43,14 +43,17 @@
   left: -999px;
   top: 0.5rem;
   z-index: 50;
-  background: var(--white);
-  color: var(--navy);
+  background: #ffffff;
+  color: #14315c;
   padding: 0.5rem 1rem;
   border-radius: 8px;
 }
 
+/* Outside .v2, so its colours are written out. The double ring shows on navy and on white. */
 .skip:focus {
   left: 0.5rem;
+  outline: 3px solid #14315c;
+  box-shadow: 0 0 0 6px #9cc2ff;
 }
 
 .when {
@@ -855,8 +858,7 @@
 }
 
 /* The sky ring does not stand out on white. */
-.v2 .feature-link:focus-visible,
-.v2 .skip:focus-visible {
+.v2 .feature-link:focus-visible {
   outline-color: var(--navy);
 }
 
@@ -1679,12 +1681,14 @@
 }
 
 .foot-nav a,
-.foot-end a {
+.foot-end a,
+.consent-link {
   padding-block: 0.35rem;
   transition: color 0.2s;
 }
 
-.foot a:hover {
+.foot a:hover,
+.foot .consent-link:hover {
   color: var(--white);
 }
 
@@ -1738,6 +1742,166 @@
   .foot-end span {
     width: 100%;
   }
+}
+
+/* Consent notice: fixed, so it never moves the page. The page gets room at the end for it. */
+
+.consent {
+  position: fixed;
+  z-index: 40;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(25rem, calc(100vw - 2rem));
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--steel);
+  border-bottom-right-radius: 1.75rem;
+  box-shadow: 0 24px 50px -24px rgba(11, 31, 63, 0.65);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.consent a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.consent-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.consent-actions button {
+  min-height: 2.75rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.consent-actions button:hover {
+  background: var(--navy-soft);
+}
+
+.v2.consent :focus-visible,
+.note :focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+/* Inside the card: the ring would be lost against the navy footer. */
+.consent:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: -6px;
+  border-radius: 0 0 1.75rem 0;
+}
+
+html:has(.consent) {
+  scroll-padding-bottom: 11rem;
+}
+
+html:has(.consent) body {
+  padding-bottom: 11rem;
+  background: #0b1f3f;
+}
+
+html[data-ga-answered] .consent:not(.is-reopened) {
+  display: none;
+}
+
+@media (scripting: none) {
+  .consent {
+    display: none;
+  }
+}
+
+html:has(.note) body {
+  background: var(--color-white);
+}
+
+/* Full width and shorter on phones, so the buttons of the hero stay in sight. */
+@media (max-width: 30rem) {
+  .consent {
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 0.6rem 1.25rem 0.7rem;
+    border-width: 1px 0 0;
+    border-bottom-right-radius: 0;
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+
+  .consent-actions {
+    margin-top: 0.5rem;
+  }
+}
+
+.consent-link {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+/* Privacy note */
+
+.note-head {
+  padding-block: 1.25rem;
+  background: var(--navy-deep);
+}
+
+.note-head .mono-tip {
+  fill: var(--sky);
+}
+
+.note {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.note > * {
+  max-width: 42rem;
+}
+
+.note h1,
+.note h2 {
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+.note h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+}
+
+.note h2 {
+  margin-top: 2.4rem;
+  margin-bottom: 0.6rem;
+  font-size: 1.45rem;
+}
+
+.note .points {
+  margin-block: 0.9rem;
+}
+
+.note p a,
+.consent-link-dark {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--sky);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.consent-link-dark {
+  margin-top: 0.6rem;
 }
 
 /* Page not found */
