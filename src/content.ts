@@ -7,6 +7,14 @@ export const contact = {
   github: "https://github.com/EstebanJS7",
 };
 
+/** Sections of the page, in order: the header and the footer link to them. */
+export const sections = [
+  { id: "proyectos", label: "Proyectos" },
+  { id: "experiencia", label: "Experiencia" },
+  { id: "stack", label: "Stack" },
+  { id: "contacto", label: "Contacto" },
+];
+
 export const clientWork = [
   {
     when: "2026 – hoy",

@@ -1,10 +1,13 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import "./v2.css";
 import { Header } from "@/components/Header";
 import { Logo, TechIcons } from "@/components/Logo";
-import { Reveal, Timeline } from "@/components/Reveal";
+import { DrawnLine, Reveal, Timeline } from "@/components/Reveal";
+import { Monogram } from "@/components/Monogram";
+import { SocialIcon } from "@/components/SocialIcon";
 import { Mark } from "@/components/Marks";
-import { contact, ecosystem, stack } from "@/content";
+import { contact, ecosystem, sections, stack } from "@/content";
 
 // The last four words stay on one line; the full stop is drawn as the square tip of the monogram.
 const headline = "Desarrollo productos digitales de punta a punta.";
@@ -40,7 +43,7 @@ export default function Home() {
       <main id="contenido">
         <section className="hero" id="inicio">
           <div className="wrap hero-grid">
-            <div className="hero-line" aria-hidden="true" />
+            <div className="line hero-line" aria-hidden="true" />
             <div>
               <h1 aria-label={headline}>
                 {headlineStart.map((word, i) => (
@@ -440,39 +443,97 @@ export default function Home() {
         <section className="section contact" id="contacto">
           <div className="wrap">
             <Reveal className="contact-card">
-              <h2>¿Tenés una app o un producto para construir?</h2>
-              <p>Escribime y contame qué necesitás.</p>
-              <a className="mail" href={`mailto:${contact.email}`}>
-                {contact.email}
-              </a>
-              <div className="actions">
-                <a className="btn btn-light" href={`mailto:${contact.email}`}>
-                  Escribime
+              <DrawnLine className="contact-line" />
+              <div className="contact-text">
+                <h2>¿Tenés una app o un producto para construir?</h2>
+                <p>Escribime y contame qué necesitás.</p>
+                <a className="mail" href={`mailto:${contact.email}`}>
+                  {contact.email}
                 </a>
-                <a className="btn btn-ghost" href={contact.cv} download>
-                  Descargar CV
-                </a>
+                <div className="actions">
+                  <a className="btn btn-light" href={`mailto:${contact.email}`}>
+                    Escribime
+                  </a>
+                  <a className="btn btn-ghost" href={contact.cv} download>
+                    Descargar CV
+                  </a>
+                </div>
+                <ul className="socials">
+                  <li>
+                    <a href={contact.linkedin} target="_blank" rel="noopener noreferrer me">
+                      <SocialIcon name="linkedin" />
+                      LinkedIn
+                    </a>
+                  </li>
+                  <li>
+                    <a href={contact.github} target="_blank" rel="noopener noreferrer me">
+                      <SocialIcon name="github" />
+                      GitHub
+                    </a>
+                  </li>
+                </ul>
               </div>
-              <ul className="socials">
-                <li>
-                  <a href={contact.linkedin} target="_blank" rel="noopener noreferrer me">
-                    LinkedIn
-                  </a>
-                </li>
-                <li>
-                  <a href={contact.github} target="_blank" rel="noopener noreferrer me">
-                    GitHub
-                  </a>
-                </li>
-              </ul>
+              <Image
+                className="contact-photo"
+                src="/esteban-jimenez.jpg"
+                alt="Esteban Jiménez"
+                width={640}
+                height={640}
+                sizes="(max-width: 46rem) 15rem, 20rem"
+              />
             </Reveal>
           </div>
         </section>
       </main>
 
-      <footer className="foot wrap">
-        <span>Esteban Jiménez, Paraguay.</span>
-        <a href="#inicio">Volver arriba</a>
+      <footer className="foot">
+        <div className="wrap">
+          <div className="foot-main">
+            <a className="foot-brand" href="#inicio" aria-label="Esteban Jiménez, volver arriba">
+              <Monogram />
+              <span>Esteban Jiménez</span>
+            </a>
+            <nav className="foot-nav" aria-label="Secciones, al pie">
+              {sections.map((section) => (
+                <a key={section.id} href={`#${section.id}`}>
+                  {section.label}
+                </a>
+              ))}
+            </nav>
+            <ul className="foot-social">
+              <li>
+                <a
+                  href={contact.linkedin}
+                  aria-label="LinkedIn"
+                  title="LinkedIn"
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                >
+                  <SocialIcon name="linkedin" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={contact.github}
+                  aria-label="GitHub"
+                  title="GitHub"
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                >
+                  <SocialIcon name="github" />
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div className="foot-end">
+            <span>Desarrollador full stack y mobile, Paraguay</span>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a href={contact.cv} download>
+              Descargar CV
+            </a>
+            <a href="#inicio">Volver arriba</a>
+          </div>
+        </div>
       </footer>
     </div>
   );

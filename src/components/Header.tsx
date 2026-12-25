@@ -1,14 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { sections as links } from "@/content";
 import { Monogram } from "./Monogram";
-
-const links = [
-  { id: "proyectos", label: "Proyectos" },
-  { id: "experiencia", label: "Experiencia" },
-  { id: "stack", label: "Stack" },
-  { id: "contacto", label: "Contacto" },
-];
 
 export function Header({ email }: { email: string }) {
   const [active, setActive] = useState("");

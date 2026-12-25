@@ -41,6 +41,34 @@ export function Reveal({
   );
 }
 
+/** The line of the hero again, drawn once most of it is on screen, so the reader sees it happen. */
+export function DrawnLine({ className }: { className: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          element.classList.add("is-drawn");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  // The wrapper is what gets observed: the line starts fully clipped, so it never counts as visible.
+  return (
+    <div ref={ref} className={className} aria-hidden="true">
+      <div className="line" />
+    </div>
+  );
+}
+
 /** Fills the timeline rail as the reader scrolls through it. */
 export function Timeline({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLOListElement>(null);

@@ -297,17 +297,17 @@
 }
 
 /* The J of the monogram, enlarged: runs under the text, turns behind the phone and ends in the tip. */
-.hero-line {
+.line {
   --w: 1.35rem;
+  --r: 8.5rem;
   position: absolute;
-  inset: 0 clamp(1.25rem, 4vw, 3rem) -3.5rem;
   border: solid var(--navy-soft);
   border-width: 0 var(--w) var(--w) 0;
-  border-bottom-right-radius: 8.5rem;
+  border-bottom-right-radius: var(--r);
   animation: draw-line 1.5s cubic-bezier(0.5, 0, 0.2, 1) 0.5s backwards;
 }
 
-.hero-line::before {
+.line::before {
   content: "";
   position: absolute;
   right: calc(var(--w) * -1);
@@ -318,13 +318,17 @@
   animation: tip-in 0.4s var(--ease) 1.9s backwards;
 }
 
+.hero-line {
+  inset: 0 clamp(1.25rem, 4vw, 3rem) -3.5rem;
+}
+
 /* First along the base, then up the stem. The top margin leaves the tip outside the clip. */
 @keyframes draw-line {
   0% {
     clip-path: inset(calc(100% - var(--w)) 100% 0 0);
   }
   55% {
-    clip-path: inset(calc(100% - 8.5rem) 0 0 0);
+    clip-path: inset(calc(100% - var(--r)) 0 0 0);
   }
   100% {
     clip-path: inset(-3rem 0 0 0);
@@ -615,10 +619,10 @@
   /* Text above, phone below: the line only frames the phone. */
   .hero-line {
     --w: 0.85rem;
+    --r: 4.5rem;
     top: auto;
     bottom: -2rem;
     height: 34.5rem;
-    border-bottom-right-radius: 4.5rem;
   }
 }
 
@@ -1471,10 +1475,74 @@
 /* Contact */
 
 .contact-card {
-  padding: clamp(2rem, 6vw, 4.5rem);
+  --pad: clamp(1.75rem, 5vw, 4rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(13rem, 27vw, 20rem);
+  align-items: end;
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+  padding: var(--pad);
+  padding-right: calc(var(--pad) + 3.6rem);
+  padding-bottom: calc(var(--pad) + 3.6rem);
   border-radius: 2rem;
   color: var(--white);
   background: var(--navy);
+}
+
+/* The page closes as it opens: the same line, now around the photo. */
+.contact-line {
+  position: absolute;
+  inset: calc(var(--pad) + 1.7rem) var(--pad) var(--pad);
+}
+
+.contact-line .line {
+  --r: 6.5rem;
+  inset: 0;
+}
+
+.contact-line:not(.is-drawn) .line,
+.contact-line:not(.is-drawn) .line::before {
+  animation-play-state: paused;
+}
+
+.contact-text {
+  position: relative;
+}
+
+.contact-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom-right-radius: 4rem;
+}
+
+@media (max-width: 46rem) {
+  .contact-card {
+    grid-template-columns: 1fr;
+    padding-right: var(--pad);
+    padding-bottom: calc(var(--pad) + 2.3rem);
+  }
+
+  .contact-photo {
+    width: 15rem;
+    max-width: calc(100% - 2.3rem);
+    margin-top: 1.5rem;
+    border-bottom-right-radius: 3rem;
+  }
+
+  .contact-line .line {
+    --w: 0.85rem;
+    --r: 4.5rem;
+  }
+
+  .contact-line {
+    top: auto;
+    right: auto;
+    width: min(17.3rem, 100% - 2 * var(--pad));
+    height: auto;
+    aspect-ratio: 17.3 / 15.8;
+  }
 }
 
 .contact-card h2 {
@@ -1497,7 +1565,7 @@
   margin-top: 1.4rem;
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(1.25rem, 3.4vw, 2rem);
+  font-size: clamp(1rem, min(5.6vw, 1.25rem + 1vw), 2rem);
   overflow-wrap: anywhere;
   background: linear-gradient(var(--sky), var(--sky)) 0 100% / 100% 3px no-repeat;
   transition: background-size 0.3s var(--ease);
@@ -1516,7 +1584,15 @@
   font-weight: 600;
 }
 
+.social-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
 .socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   background: linear-gradient(var(--sky), var(--sky)) 0 100% / 100% 2px no-repeat;
   padding-bottom: 0.15rem;
   transition: color 0.2s;
@@ -1526,18 +1602,114 @@
   color: var(--sky);
 }
 
+/* Footer */
+
 .foot {
+  padding-block: 3rem 2.25rem;
+  background: var(--navy-deep);
+  color: #cfdcf2;
+}
+
+.foot-main,
+.foot-end {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  padding-block: 0 2.5rem;
-  font-size: 0.9rem;
-  color: var(--muted);
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+
+.foot-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-right: auto;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.foot-brand .mono {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.foot .mono-tip {
+  fill: var(--sky);
+}
+
+.foot-brand:hover .mono-tip {
+  transform: translateY(-4px);
+}
+
+.foot-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  font-weight: 600;
+}
+
+.foot-nav a,
+.foot-end a {
+  padding-block: 0.35rem;
+  transition: color 0.2s;
 }
 
 .foot a:hover {
-  color: var(--navy);
+  color: var(--white);
+}
+
+.foot-social {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Same shape as the photo: three square corners and the curve of the J. */
+.foot-social a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-bottom-right-radius: 0.9rem;
+  background: var(--navy);
+  color: var(--white);
+  transition: background-color 0.2s;
+}
+
+.foot-social a:hover {
+  background: var(--navy-soft);
+}
+
+.foot-end {
+  gap: 0.35rem 1.75rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.92rem;
+}
+
+.foot-end span {
+  margin-right: auto;
+}
+
+@media (max-width: 52rem) {
+  .foot-main {
+    gap: 1.25rem 1rem;
+  }
+
+  .foot-nav {
+    order: 3;
+    width: 100%;
+    column-gap: 1rem;
+    justify-content: space-between;
+    max-width: 26rem;
+    font-size: 0.95rem;
+  }
+
+  .foot-end span {
+    width: 100%;
+  }
 }
 
 /* Reduced motion: show everything in place, no movement. */
