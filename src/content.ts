@@ -90,7 +90,6 @@ export const stack: { area: string; items: { name: string; note?: string; icons?
     items: [
       { name: "Android nativo", icons: ["android","kotlin"], note: "Kotlin, Java" },
       { name: "React Native", icons: ["react","expo"], note: "Expo" },
-      { name: "iOS", icons: ["swift"], note: "nociones de Swift y UIKit" },
     ],
   },
   {
