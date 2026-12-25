@@ -6,6 +6,7 @@ import { Logo, TechIcons } from "@/components/Logo";
 import { DrawnLine, Reveal, Timeline } from "@/components/Reveal";
 import { Monogram } from "@/components/Monogram";
 import { SocialIcon } from "@/components/SocialIcon";
+import { StructuredData } from "@/components/StructuredData";
 import { Mark } from "@/components/Marks";
 import { contact, ecosystem, sections, stack } from "@/content";
 
@@ -35,6 +36,7 @@ const step = (i: number) => ({ "--i": i }) as CSSProperties;
 export default function Home() {
   return (
     <div className="v2">
+      <StructuredData />
       <a className="skip" href="#contenido">
         Ir al contenido
       </a>
@@ -150,6 +152,9 @@ export default function Home() {
                       <li key={tech}>{tech}</li>
                     ))}
                   </ul>
+                  <a className="feature-link" href={ecosystem.url} target="_blank" rel="noopener">
+                    Ver el sitio de Apyte
+                  </a>
                 </div>
 
                 <figure className="layers">

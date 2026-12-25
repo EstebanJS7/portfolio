@@ -9,6 +9,7 @@ export function Header({ email }: { email: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -37,6 +38,18 @@ export function Header({ email }: { email: string }) {
       observer.disconnect();
     };
   }, []);
+
+  // Escape closes the phone menu and gives the focus back to its button.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   // Slide the highlight under the link of the section on screen.
   useEffect(() => {
@@ -81,6 +94,7 @@ export function Header({ email }: { email: string }) {
         </a>
 
         <button
+          ref={toggleRef}
           type="button"
           className="hd-toggle"
           aria-expanded={open}

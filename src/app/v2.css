@@ -74,6 +74,15 @@
   transform: none;
 }
 
+/* Without scripts nothing marks the blocks as seen, so they start visible. */
+@media (scripting: none) {
+  .rv,
+  .v2 .layer {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Header */
 
 .hd {
@@ -95,7 +104,7 @@
   padding: 0.4rem;
   border-radius: 999px;
   color: var(--white);
-  background: rgba(11, 31, 63, 0.45);
+  background: rgba(11, 31, 63, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(16px) saturate(1.4);
   transition:
@@ -104,7 +113,6 @@
 }
 
 .hd-bar.is-scrolled {
-  background: rgba(11, 31, 63, 0.92);
   box-shadow: 0 14px 34px -18px rgba(11, 31, 63, 0.8);
 }
 
@@ -484,7 +492,7 @@
     0 0 0 1px rgba(255, 255, 255, 0.2),
     0 40px 70px -30px rgba(0, 0, 0, 0.75);
   transform: rotate(4deg);
-  animation: float 7s ease-in-out 1.4s infinite;
+  animation: float 4.8s ease-in-out 1.4s;
 }
 
 @keyframes float {
@@ -683,7 +691,7 @@
 
 .logos .logo-text,
 .logos .logo-mark {
-  color: #7d8ba0;
+  color: #5f6d83;
   transition: color 0.2s;
 }
 
@@ -775,7 +783,7 @@
   border-radius: 50%;
   background: #2f9e6e;
   box-shadow: 0 0 0 0 rgba(47, 158, 110, 0.6);
-  animation: pulse 2.4s ease-out infinite;
+  animation: pulse 2.4s ease-out 2;
 }
 
 @keyframes pulse {
@@ -830,6 +838,26 @@
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--navy);
+}
+
+.feature-link {
+  display: inline-block;
+  margin-top: 1.4rem;
+  padding-block: 0.2rem;
+  font-weight: 700;
+  color: var(--navy);
+  border-bottom: 2px solid var(--sky);
+  transition: border-color 0.2s;
+}
+
+.feature-link:hover {
+  border-color: var(--navy);
+}
+
+/* The sky ring does not stand out on white. */
+.v2 .feature-link:focus-visible,
+.v2 .skip:focus-visible {
+  outline-color: var(--navy);
 }
 
 .layers {
@@ -963,7 +991,7 @@
 }
 
 .layer-product span span {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.95);
 }
 
 .layer-core {
@@ -1032,7 +1060,7 @@
 .product-sector {
   padding: 0.2rem 0.7rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--brand) 10%, white);
+  background: color-mix(in srgb, var(--brand) 8%, white);
   color: var(--brand);
   font-size: 0.84rem;
   font-weight: 700;
@@ -1286,7 +1314,7 @@
   height: 0.5rem;
   border-radius: 50%;
   background: #2f9e6e;
-  animation: pulse 2.4s ease-out infinite;
+  animation: pulse 2.4s ease-out 2;
 }
 
 .tl-role {
@@ -1351,7 +1379,7 @@
 }
 
 .track-top .logo-mark {
-  color: #7d8ba0;
+  color: #5f6d83;
   transition: color 0.3s;
 }
 
@@ -1710,6 +1738,28 @@
   .foot-end span {
     width: 100%;
   }
+}
+
+/* Page not found */
+
+.lost {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+}
+
+.lost .mono {
+  width: 5rem;
+  height: 5rem;
+  margin-bottom: 2rem;
+}
+
+.lost .mono-tip {
+  fill: var(--sky);
+}
+
+.lost p {
+  margin-top: 1rem;
 }
 
 /* Reduced motion: show everything in place, no movement. */

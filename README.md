@@ -8,6 +8,9 @@ Next.js (App Router) + Tailwind CSS, deployed on Vercel.
 - Page: `src/app/page.tsx`, styles: `src/app/v2.css`
 - Components: `src/components` (header, logos, scroll reveal, product marks)
 - Company logos: `public/logos`; technology icons: `public/tech` (Simple Icons)
+- Search texts and public address: `src/site.ts` (metadata, sitemap, structured data)
+- Site verification: `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION`, set in Vercel
+- Analytics: Vercel Web Analytics and Speed Insights, no cookies; enable both in the Vercel project
 - Public CV: `public/cv-esteban-jimenez.pdf` (no phone, address or references)
 - `src/app/_v1` keeps an earlier design proposal; it is not routed.
 

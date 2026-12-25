@@ -136,6 +136,7 @@ export const stack: { area: string; items: { name: string; note?: string; icons?
  */
 export const ecosystem = {
   name: "Apyte",
+  url: "https://apyte.vercel.app",
   meaning: "«centro» en guaraní",
   intro:
     "Una plataforma SaaS para negocios de Paraguay. Todos los productos comparten un mismo núcleo de negocio y cada rubro tiene el suyo, con su nombre, su marca y sus pantallas.",
