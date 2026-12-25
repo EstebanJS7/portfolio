@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Monogram } from "./Monogram";
 
 const links = [
   { id: "proyectos", label: "Proyectos" },
@@ -62,7 +63,7 @@ export function Header({ email }: { email: string }) {
       <div className={`hd-bar${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
         <a className="hd-brand" href="#inicio" onClick={() => setOpen(false)}>
           <span className="hd-mono" aria-hidden="true">
-            EJ
+            <Monogram />
           </span>
           <span className="hd-name">Esteban Jiménez</span>
         </a>

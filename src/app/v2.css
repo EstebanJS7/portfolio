@@ -1,4 +1,4 @@
-/* Proposal 2: the navy palette of the CV. */
+/* Navy palette of the CV. Sky is kept for the tip of the line, the focus ring and small accents. */
 
 .v2 {
   --navy: #14315c;
@@ -127,14 +127,22 @@
   border-radius: 50%;
   background: var(--white);
   color: var(--navy);
-  font-weight: 900;
-  font-size: 0.9rem;
-  letter-spacing: -0.02em;
+}
+
+.mono {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.mono-tip {
+  fill: var(--navy-soft);
   transition: transform 0.4s var(--ease);
 }
 
-.hd-brand:hover .hd-mono {
-  transform: rotate(-10deg) scale(1.06);
+/* The tip lifts off, as when the line is being drawn. */
+.hd-brand:hover .mono-tip {
+  transform: translateY(-4px);
 }
 
 .hd-nav {
@@ -245,7 +253,7 @@
     flex-direction: column;
     padding: 0.5rem;
     border-radius: 1.25rem;
-    background: rgba(11, 31, 63, 0.97);
+    background: var(--navy);
     border: 1px solid rgba(255, 255, 255, 0.16);
     opacity: 0;
     visibility: hidden;
@@ -271,25 +279,63 @@
   }
 }
 
+/* On phones the hero button is right below, and the bar needs the room for the menu. */
+@media (max-width: 30rem) {
+  .hd-cta {
+    display: none;
+  }
+}
+
 /* Hero */
 
 .hero {
   position: relative;
   color: var(--white);
-  background:
-    radial-gradient(60rem 34rem at 82% 18%, rgba(63, 124, 214, 0.5), transparent 62%),
-    radial-gradient(40rem 30rem at 8% 100%, rgba(31, 74, 134, 0.7), transparent 65%), var(--navy-deep);
+  background: var(--navy-deep);
   padding-block: clamp(8rem, 15vw, 11rem) clamp(4rem, 8vw, 6.5rem);
   overflow: hidden;
 }
 
-.hero::before {
+/* The J of the monogram, enlarged: runs under the text, turns behind the phone and ends in the tip. */
+.hero-line {
+  --w: 1.35rem;
+  position: absolute;
+  inset: 0 clamp(1.25rem, 4vw, 3rem) -3.5rem;
+  border: solid var(--navy-soft);
+  border-width: 0 var(--w) var(--w) 0;
+  border-bottom-right-radius: 8.5rem;
+  animation: draw-line 1.5s cubic-bezier(0.5, 0, 0.2, 1) 0.5s backwards;
+}
+
+.hero-line::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1.4px);
-  background-size: 26px 26px;
-  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  right: calc(var(--w) * -1);
+  bottom: calc(100% + 0.35rem);
+  width: var(--w);
+  height: var(--w);
+  background: var(--sky);
+  animation: tip-in 0.4s var(--ease) 1.9s backwards;
+}
+
+/* First along the base, then up the stem. The top margin leaves the tip outside the clip. */
+@keyframes draw-line {
+  0% {
+    clip-path: inset(calc(100% - var(--w)) 100% 0 0);
+  }
+  55% {
+    clip-path: inset(calc(100% - 8.5rem) 0 0 0);
+  }
+  100% {
+    clip-path: inset(-3rem 0 0 0);
+  }
+}
+
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
 }
 
 .hero-grid {
@@ -303,10 +349,22 @@
 .hero h1 {
   font-family: var(--display);
   font-weight: 900;
-  font-size: clamp(2.5rem, 6.1vw, 5.1rem);
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
   line-height: 1.02;
   letter-spacing: -0.035em;
-  max-width: 12.5ch;
+}
+
+.headline-end {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.full-stop {
+  display: inline-block;
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.07em;
+  background: var(--sky);
 }
 
 .word {
@@ -328,6 +386,7 @@
 }
 
 .hero-lead {
+  text-wrap: pretty;
   margin-top: 1.6rem;
   max-width: 33rem;
   font-size: 1.18rem;
@@ -390,7 +449,7 @@
 }
 
 .btn-ghost {
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: var(--sky);
   color: var(--white);
 }
 
@@ -407,18 +466,6 @@
   place-items: center;
   opacity: 0;
   animation: rise 1s var(--ease) 0.35s forwards;
-}
-
-.phone-stage::before {
-  content: "";
-  position: absolute;
-  width: 26rem;
-  height: 26rem;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    0 0 0 3.2rem rgba(255, 255, 255, 0.035),
-    0 0 0 6.4rem rgba(255, 255, 255, 0.02);
 }
 
 .phone {
@@ -468,7 +515,7 @@
   border-radius: 1.2rem;
   color: #cfdcf2;
   font-size: 0.74rem;
-  background: linear-gradient(135deg, var(--navy-soft), var(--navy-deep));
+  background: var(--navy);
 }
 
 .phone-card strong {
@@ -557,8 +604,21 @@
     grid-template-columns: 1fr;
   }
 
+  .hero h1 {
+    font-size: clamp(1.9rem, 10.6vw, 4.8rem);
+  }
+
   .phone-stage {
     margin-top: 1rem;
+  }
+
+  /* Text above, phone below: the line only frames the phone. */
+  .hero-line {
+    --w: 0.85rem;
+    top: auto;
+    bottom: -2rem;
+    height: 34.5rem;
+    border-bottom-right-radius: 4.5rem;
   }
 }
 
@@ -1101,7 +1161,7 @@
 }
 
 .cell-navy article {
-  background: linear-gradient(140deg, var(--navy-soft), var(--navy-deep) 70%);
+  background: var(--navy-deep);
 }
 
 .cell-navy h3,
@@ -1172,7 +1232,7 @@
   z-index: 1;
   width: 1.05rem;
   height: 1.05rem;
-  border-radius: 50%;
+  border-radius: 2px;
   background: var(--white);
   border: 3px solid var(--steel);
   transition:
@@ -1414,8 +1474,7 @@
   padding: clamp(2rem, 6vw, 4.5rem);
   border-radius: 2rem;
   color: var(--white);
-  background:
-    radial-gradient(34rem 22rem at 100% 0%, rgba(63, 124, 214, 0.55), transparent 65%), var(--navy);
+  background: var(--navy);
 }
 
 .contact-card h2 {

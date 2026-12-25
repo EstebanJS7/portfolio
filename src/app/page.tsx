@@ -6,7 +6,10 @@ import { Reveal, Timeline } from "@/components/Reveal";
 import { Mark } from "@/components/Marks";
 import { contact, ecosystem, stack } from "@/content";
 
+// The last four words stay on one line; the full stop is drawn as the square tip of the monogram.
 const headline = "Desarrollo productos digitales de punta a punta.";
+const headlineStart = ["Desarrollo", "productos", "digitales"];
+const headlineEnd = ["de", "punta", "a", "punta"];
 
 const companies = [
   { slug: "direct-technologies", name: "Direct Technologies" },
@@ -37,13 +40,25 @@ export default function Home() {
       <main id="contenido">
         <section className="hero" id="inicio">
           <div className="wrap hero-grid">
+            <div className="hero-line" aria-hidden="true" />
             <div>
               <h1 aria-label={headline}>
-                {headline.split(" ").map((word, i) => (
-                  <span key={i} className="word" style={step(i)} aria-hidden="true">
+                {headlineStart.map((word, i) => (
+                  <span key={word} className="word" style={step(i)} aria-hidden="true">
                     {word}{" "}
                   </span>
                 ))}
+                <span className="headline-end" aria-hidden="true">
+                  {headlineEnd.map((word, i) => {
+                    const last = i === headlineEnd.length - 1;
+                    return (
+                      <span key={i} className="word" style={step(headlineStart.length + i)}>
+                        {word}
+                        {last ? <span className="full-stop" /> : " "}
+                      </span>
+                    );
+                  })}
+                </span>
               </h1>
               <p className="hero-lead">
                 Soy Esteban Jiménez, desarrollador full stack y mobile de Paraguay. Hago web, apps
