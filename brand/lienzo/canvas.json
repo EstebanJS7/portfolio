@@ -1,0 +1,128 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T00:52:28.600Z"
+ },
+ "title": "Identidad de marca de Esteban Jiménez",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "A. La línea"
+  },
+  "Escuadra.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "B. La escuadra"
+  },
+  "Color.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 960,
+   "h": 760,
+   "title": "Color"
+  },
+  "Tipografia.dc.html": {
+   "x": 1040,
+   "y": 1320,
+   "w": 960,
+   "h": 760,
+   "title": "Tipografía"
+  },
+  "Voz.dc.html": {
+   "x": 2080,
+   "y": 1320,
+   "w": 960,
+   "h": 760,
+   "title": "Voz"
+  },
+  "Portada.dc.html": {
+   "x": 0,
+   "y": 2500,
+   "w": 1440,
+   "h": 900,
+   "title": "Sitio: encabezado y portada"
+  },
+  "Social.dc.html": {
+   "x": 1520,
+   "y": 2500,
+   "w": 1200,
+   "h": 630,
+   "title": "Imagen para compartir"
+  },
+  "CV.dc.html": {
+   "x": 2800,
+   "y": 2500,
+   "w": 794,
+   "h": 900,
+   "title": "CV: encabezado"
+  },
+  "LinkedIn.dc.html": {
+   "x": 0,
+   "y": 3520,
+   "w": 1584,
+   "h": 396,
+   "title": "Portada de LinkedIn"
+  },
+  "README.dc.html": {
+   "x": 1664,
+   "y": 3520,
+   "w": 1200,
+   "h": 420,
+   "title": "Banner del perfil de GitHub"
+  },
+  "Celular.dc.html": {
+   "x": 3674,
+   "y": 2500,
+   "w": 390,
+   "h": 844,
+   "title": "Sitio en celular"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Escuadra.dc.html",
+  "Color.dc.html",
+  "Tipografia.dc.html",
+  "Voz.dc.html",
+  "Portada.dc.html",
+  "Social.dc.html",
+  "CV.dc.html",
+  "LinkedIn.dc.html",
+  "README.dc.html",
+  "Celular.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -240,
+   "text": "El monograma: dos direcciones",
+   "kind": "title1",
+   "maxW": 2960
+  },
+  "t2": {
+   "x": 0,
+   "y": 1080,
+   "text": "Color, tipografía y voz: iguales en las dos",
+   "kind": "title1",
+   "maxW": 3040
+  },
+  "t3": {
+   "x": 0,
+   "y": 2260,
+   "text": "Aplicada, con la escuadra",
+   "kind": "title1",
+   "maxW": 4060
+  }
+ },
+ "designSystems": []
+}
